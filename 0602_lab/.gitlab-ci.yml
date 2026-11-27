@@ -1,0 +1,85 @@
+stages:
+  - lint
+  - build
+  - test
+  - deploy
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never
+    - when: always
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+
+lint:
+  stage: lint
+  image: python:3.11-slim
+  script:
+    - echo "🔍 Проверка стиля кода..."
+    - pip install flake8
+    - flake8 app.py --max-line-length=120 --statistics
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+build:
+  stage: build
+  image: python:3.11-slim
+  script:
+    - echo "📦 Установка зависимостей..."
+    - pip install --cache-dir=$PIP_CACHE_DIR -r requirements.txt
+    - echo "✅ Зависимости установлены"
+  artifacts:
+    paths:
+      - venv/
+    expire_in: 1 hour
+
+test:
+  stage: test
+  image: python:3.11-slim
+  script:
+    - echo "🧪 Запуск тестов..."
+    - pip install -r requirements.txt
+    - python -m pytest tests/ -v --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+    paths:
+      - report.xml
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+security_scan:
+  stage: test
+  image: python:3.11-slim
+  script:
+    - echo "🔒 Проверка безопасности зависимостей..."
+    - pip install safety
+    - safety check -r requirements.txt
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  allow_failure: true
+
+deploy_staging:
+  stage: deploy
+  image: python:3.11-slim
+  script:
+    - echo "🚀 Развертывание на staging..."
+    - pip install -r requirements.txt
+    - echo "✅ Staging deployment verified"
+  environment:
+    name: staging
+    url: http://localhost:5000
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+    - when: never

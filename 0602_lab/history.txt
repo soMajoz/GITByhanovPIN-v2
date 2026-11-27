@@ -1,0 +1,5 @@
+* 8ca8405 docs: add health check description
+| * d51726f fix: satisfy flake8 in app.py (unused import, blank lines)
+|/  
+* 38319bc ci: add lint stage, security scan and workflow rules
+* 56bc2a0 ci: add initial CI/CD pipeline
