@@ -1,0 +1,20 @@
+* 451af92 ci: add GitLab CI/CD pipeline and Git hooks
+* 8902c72 feat: add test file with proper syntax
+| * abcb062 feat: add task 5 (reworked)
+| * f154e94 docs: task 4
+| * 76b50b2 feat: add task 3
+| * 0cb9898 docs: task 2
+| * 7946581 feat: add task 1
+|/  
+| * 0b01942 docs: update line 5 with description
+| * 2e16ead feat: add line 1
+|/  
+*   0499ff9 Merge branch 'feature/calculator' into 'main'
+|\  
+| * 06fe5c1 feat: add calculator add function
+|/  
+*   b4c559e Merge branch 'feature/add_contributor' into 'main'
+|\  
+| * c9b0c73 docs: add self to contributors
+|/  
+* 4946040 docs: add CONTRIBUTORS.md
