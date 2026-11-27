@@ -1,4 +1,12 @@
-# Отчёт по лабораторной работе №8: submodules и Git LFS
+# Отчёт по лабораторной работе №802
+
+**Студент:** Быханов Михаил Сергеевич
+**Группа:** ПИН-б-о-24-1
+**Дисциплина:** Системы контроля версий
+
+## Сведения о студенте и выполнении
+
+Работа выполнена локально: remote-репозитории заменены bare-репозиториями, ссылок на GitLab нет.
 
 **Статус:** submodules и LFS выполнены локально. Container Registry вынесен в отдельную папку, см. ниже.
 
@@ -12,3 +20,16 @@
 - Для submodule по пути `file://` понадобился `-c protocol.file.allow=always`.
 - Контейнер-реестр лежит в `0802_container-registry-lab`: `Dockerfile`, `app.py`, `.gitlab-ci.yml` (build, test, publish). Репозиторий запушен. Docker-демон в системе не запущен, поэтому образ не собирался и джобы не выполнялись.
 - Задание раздела 5 (несколько submodule, `git submodule update --remote`, Container Registry в CI) не выполнялось.
+
+## Ответы на контрольные вопросы
+
+1. **Submodule** — подключение внешнего репозитория как подкаталога, привязанного к конкретному коммиту.
+2. `git submodule add <url> <path>`, затем коммит `.gitmodules` и указателя.
+3. `git clone --recurse-submodules <url>` или `git submodule update --init --recursive`.
+4. **Git LFS** хранит большие бинарные файлы вне основной истории, в репозитории остаются указатели.
+5. `git lfs install`, затем `git lfs track "*.png"` и коммит `.gitattributes`.
+6. Картинки, видео, архивы, PDF, PSD и другие бинарные файлы.
+7. **Container Registry** — реестр Docker-образов в GitLab. Джоба CI собирает и публикует образ.
+8. `docker login`, `docker build -t $CI_REGISTRY_IMAGE:$TAG .`, затем `docker push`.
+9. **Submodules** хранят ссылку на чужой репозиторий и требуют отдельных коммитов. **Subtree** копирует код в основной репозиторий.
+10. `docker pull $CI_REGISTRY_IMAGE:<tag>` в другом проекте, с логином в реестр при закрытом доступе.
