@@ -14,7 +14,6 @@
 - `git init -b main`, файл `README.md`, коммит `feat: add README.md with project description`.
 - `.gitignore` по методичке, коммит `chore: add .gitignore`.
 - Remote `origin` и `git push -u origin main` выполнены на локальный bare-репозиторий `remotes/hello-git.git` (вместо gitlab.com).
-- История коммитов сохранена в `history.txt`.
 
 ## Отличия от методички
 - Git 2.45 на Windows вместо Debian. VS Code и SSH-ключ не настраивались.
@@ -31,3 +30,11 @@
 6. **`.gitignore`** исключает из отслеживания служебные файлы, например `.DS_Store`, `Thumbs.db`, `*.log`, `.vscode/`.
 7. Связь делается командой `git remote add origin <url>`, затем `git push -u origin main`.
 8. **`git fetch`** только загружает изменения, **`git pull`** загружает их и сливает с текущей веткой.
+
+## Локальный GitLab
+
+В связи с недоступностью регистрации на gitlab.com из используемого региона
+для серверной части выбран локальный GitLab Self-Managed. Подготовлен стенд
+с GitLab, Runner и Container Registry: `../infra/gitlab/compose.yml`.
+На момент подготовки Docker Engine остановлен и свободно около 1–2 ГиБ RAM,
+поэтому стенд ещё не запущен. MR, CI/CD и серверные настройки пока не подтверждены.

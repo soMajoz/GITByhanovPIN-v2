@@ -16,9 +16,9 @@
 - Ветка `feature/add-version-endpoint` с маршрутом `/version`. Локально проверены `/health`, `/version` и `/`.
 
 ## Не выполнено (нужен GitLab)
-- Review App (`deploy_review`, `stop_review_app`) есть в методичке, но в этом отчёте не отправлялся.
+- Конфигурация Review App (`deploy_review`, `stop_review_app`) подготовлена; запуск на сервере не проверен.
 - Protected Environments, переменные с областью видимости и откат через интерфейс не настраивались.
-- `node_modules/` не добавлен в `.gitignore` и не закоммичен.
+- `node_modules/` исключён корневым `.gitignore`. Локально выполнены HTTP-проверки `/`, `/health`, `/version`.
 
 ## Ответы на контрольные вопросы
 
@@ -32,3 +32,11 @@
 8. Переменные ограничиваются полем Environment scope при создании.
 9. История деплоев: Deployments, Environments. Откат — кнопка Rollback у предыдущего деплоя.
 10. **Continuous Deployment** выкатывает каждый успешный коммит в production автоматически. **Continuous Delivery** готовит релиз автоматически, а в production выкатывает вручную.
+
+## Локальный GitLab
+
+В связи с недоступностью регистрации на gitlab.com из используемого региона
+для серверной части выбран локальный GitLab Self-Managed. Подготовлен стенд
+с GitLab, Runner и Container Registry: `../infra/gitlab/compose.yml`.
+На момент подготовки Docker Engine остановлен и свободно около 1–2 ГиБ RAM,
+поэтому стенд ещё не запущен. MR, CI/CD и серверные настройки пока не подтверждены.

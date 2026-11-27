@@ -1,0 +1,8 @@
+[[runners]]
+  executor = "docker"
+  [runners.docker]
+    image = "python:3.11-slim"
+    privileged = true
+    network_mode = "skv-lab"
+    volumes = ["/cache"]
+    pull_policy = "if-not-present"

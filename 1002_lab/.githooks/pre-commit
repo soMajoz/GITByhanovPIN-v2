@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+root=$(git rev-parse --show-toplevel)
+if python3 --version >/dev/null 2>&1; then py=python3; else py=python; fi
+if [ -f "$root/0502_lab/scripts/check-staged.py" ]; then
+    exec "$py" "$root/0502_lab/scripts/check-staged.py"
+fi
+exec "$py" "$root/scripts/check-staged.py"

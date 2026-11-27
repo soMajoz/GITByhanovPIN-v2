@@ -33,3 +33,11 @@
 8. `docker login`, `docker build -t $CI_REGISTRY_IMAGE:$TAG .`, затем `docker push`.
 9. **Submodules** хранят ссылку на чужой репозиторий и требуют отдельных коммитов. **Subtree** копирует код в основной репозиторий.
 10. `docker pull $CI_REGISTRY_IMAGE:<tag>` в другом проекте, с логином в реестр при закрытом доступе.
+
+## Локальный GitLab
+
+В связи с недоступностью регистрации на gitlab.com из используемого региона
+для серверной части выбран локальный GitLab Self-Managed. Подготовлен стенд
+с GitLab, Runner и Container Registry: `../infra/gitlab/compose.yml`.
+На момент подготовки Docker Engine остановлен и свободно около 1–2 ГиБ RAM,
+поэтому стенд ещё не запущен. MR, CI/CD и серверные настройки пока не подтверждены.

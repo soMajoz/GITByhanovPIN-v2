@@ -13,15 +13,15 @@ REST API для управления задачами с поддержкой к
 
 ## Функциональность
 
-- CRUD операции над задачами
+- Создание, чтение и удаление задач (обновление не реализовано)
 - Фильтрация по категории
 - Управление категориями
 
 ## Установка и запуск
 
 ```bash
-git clone git@gitlab.com:username/todo-api.git
-cd todo-api
+git clone https://github.com/soMajoz/GITByhanovPIN.git
+cd GITByhanovPIN/1002_lab
 python -m venv venv
 source venv/bin/activate  # Linux/Mac
 # или
@@ -64,4 +64,13 @@ MIT License
 
 ## Автор
 
-Быханов Михаил Сергеевич, группа ...
+Быханов Михаил Сергеевич, группа ПИН-б-о-24-1
+
+## Проверка и хуки
+
+```bash
+python -m pytest tests/ -v
+bash scripts/install-hooks.sh
+```
+
+Категории — список категорий существующих задач, а не отдельный CRUD. Данные хранятся в памяти и теряются при перезапуске. JWT и PostgreSQL не реализованы.

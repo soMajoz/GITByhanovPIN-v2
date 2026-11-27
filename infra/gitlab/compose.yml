@@ -1,0 +1,53 @@
+name: skv-local
+services:
+  gitlab:
+    image: ${GITLAB_IMAGE:-gitlab/gitlab-ce:19.6.2-ce.0}
+    hostname: gitlab.localhost
+    restart: unless-stopped
+    shm_size: 256m
+    mem_limit: 8g
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'http://gitlab.localhost:8080'
+        gitlab_rails['gitlab_shell_ssh_port'] = 2222
+        registry_external_url 'http://gitlab.localhost:5050'
+        registry['enable'] = true
+        registry_nginx['listen_port'] = 5050
+        registry_nginx['listen_https'] = false
+        letsencrypt['enable'] = false
+    ports:
+      - '127.0.0.1:8080:8080'
+      - '127.0.0.1:2222:22'
+      - '127.0.0.1:5050:5050'
+    volumes:
+      - gitlab-config:/etc/gitlab
+      - gitlab-logs:/var/log/gitlab
+      - gitlab-data:/var/opt/gitlab
+    networks:
+      lab:
+        aliases:
+          - gitlab.localhost
+    healthcheck:
+      test: ['CMD', '/opt/gitlab/bin/gitlab-healthcheck', '--fail', '--max-time', '10']
+      interval: 30s
+      timeout: 15s
+      retries: 10
+      start_period: 10m
+  runner:
+    image: ${RUNNER_IMAGE:-gitlab/gitlab-runner:alpine-v19.6.0}
+    profiles: ['runner']
+    restart: unless-stopped
+    volumes:
+      - runner-config:/etc/gitlab-runner
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./runner.template.toml:/etc/gitlab-runner/template.toml:ro
+    networks:
+      - lab
+networks:
+  lab:
+    name: skv-lab
+volumes:
+  gitlab-config:
+  gitlab-logs:
+  gitlab-data:
+  runner-config:

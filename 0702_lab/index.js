@@ -14,10 +14,12 @@ app.get('/health', (req, res) => {
   res.status(200).json({ status: 'healthy' });
 });
 
-app.listen(port, () => {
-  console.log(`App running on port ${port}`);
-});
-
 app.get('/version', (req, res) => {
   res.json({ version: process.env.APP_VERSION || '1.0.0' });
 });
+
+if (require.main === module) {
+  app.listen(port, () => console.log(`App running on port ${port}`));
+}
+
+module.exports = app;

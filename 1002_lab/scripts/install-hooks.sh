@@ -1,12 +1,11 @@
-#!/bin/bash
-
-echo "📦 Установка Git Hooks..."
-
-if [ -d ".githooks" ]; then
-    cp .githooks/* .git/hooks/
-    chmod +x .git/hooks/*
-    echo "✅ Хуки установлены."
+#!/bin/sh
+set -eu
+root=$(git rev-parse --show-toplevel)
+if [ -d "$root/0502_lab/.githooks" ]; then
+    chmod +x "$root/0502_lab/.githooks/"*
+    git config --local core.hooksPath "$root/0502_lab/.githooks"
 else
-    echo "❌ Каталог .githooks не найден."
-    exit 1
+    chmod +x "$root/.githooks/"*
+    git config --local core.hooksPath "$root/.githooks"
 fi
+echo "Git hooks installed"

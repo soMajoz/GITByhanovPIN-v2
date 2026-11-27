@@ -1,72 +1,67 @@
-# Определение стадий пайплайна
 stages:
-  - lint
-  - test
-  - build
-
-# Переменные окружения
+- lint
+- test
+- build
+- security
 variables:
-  PYTHON_VERSION: "3.10"
-
-# Базовые настройки для всех задач
+  PYTHON_VERSION: '3.10'
+  LAB_DIR: 0502_lab
+  APP_VERSION: 1.0.1
 default:
   image: python:3.10-slim
   before_script:
-    - apt-get update -qq && apt-get install -y -qq git
-    - python --version
-    - pip install -r requirements.txt 2>/dev/null || echo "No requirements.txt found"
-
-# --- Job: Проверка синтаксиса ---
+  - cd "$CI_PROJECT_DIR/$LAB_DIR"
+  - python --version
+  - pip install -r requirements.txt
 lint:
   stage: lint
   script:
-    - echo "🔍 Проверка синтаксиса Python-файлов..."
-    - find . -name "*.py" -type f -exec python3 -m py_compile {} \;
-    - echo "✅ Синтаксис корректен."
+  - echo "🔍 Проверка синтаксиса Python-файлов..."
+  - python -m compileall -q .
+  - echo "✅ Синтаксис корректен."
   only:
-    - merge_requests
-    - main
-    - develop
-
-# --- Job: Запуск тестов ---
+  - merge_requests
+  - main
+  - develop
 test:
   stage: test
   script:
-    - echo "🧪 Запуск тестов..."
-    - |
-      if [ -f "test.py" ]; then
-        python3 test.py
-        echo "✅ Тесты пройдены."
-      else
-        echo "⚠️ Тесты не найдены."
-      fi
+  - python test.py
   only:
-    - merge_requests
-    - main
-
-# --- Job: Сборка приложения (для main) ---
+  - merge_requests
+  - main
 build:
   stage: build
   script:
-    - echo "📦 Сборка приложения..."
-    - mkdir -p dist
-    - echo "App version: $APP_VERSION" > dist/version.txt
-    - echo "Build date: $(date)" >> dist/version.txt
+  - echo "📦 Сборка приложения..."
+  - mkdir -p dist
+  - 'echo "App version: $APP_VERSION" > dist/version.txt'
+  - 'echo "Build date: $(date)" >> dist/version.txt'
   artifacts:
     paths:
-      - dist/
+    - $LAB_DIR/dist/
     expire_in: 30 days
   only:
-    - main
-
-# --- Job: Отчёт о покрытии ---
+  - main
 coverage:
   stage: test
   script:
-    - echo "📊 Проверка покрытия кода..."
-    - pip install coverage 2>/dev/null || true
-    - coverage run -m unittest discover 2>/dev/null || echo "No unit tests"
-    - coverage report 2>/dev/null || echo "Coverage report not available"
-  coverage: '/TOTAL\s+\d+\s+\d+\s+(\d+\.\d+%)/'
+  - pip install coverage
+  - coverage run test.py
+  - coverage report
+  coverage: /TOTAL\s+\d+\s+\d+\s+(\d+\.\d+%)/
   only:
-    - merge_requests
+  - merge_requests
+security_scan:
+  stage: security
+  script:
+  - pip install safety
+  - safety check -r requirements.txt
+  allow_failure: true
+markdown_lint:
+  stage: lint
+  image: node:22-alpine
+  before_script:
+  - cd "$CI_PROJECT_DIR/$LAB_DIR"
+  script:
+  - npx --yes markdownlint-cli README.md --disable MD013
