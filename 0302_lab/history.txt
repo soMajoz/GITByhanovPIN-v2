@@ -1,0 +1,9 @@
+*   0499ff9 Merge branch 'feature/calculator' into 'main'
+|\  
+| * 06fe5c1 feat: add calculator add function
+|/  
+*   b4c559e Merge branch 'feature/add_contributor' into 'main'
+|\  
+| * c9b0c73 docs: add self to contributors
+|/  
+* 4946040 docs: add CONTRIBUTORS.md
