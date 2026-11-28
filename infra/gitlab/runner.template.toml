@@ -1,5 +1,6 @@
 [[runners]]
   executor = "docker"
+  clone_url = "http://gitlab:8080"
   [runners.docker]
     image = "python:3.11-slim"
     privileged = true

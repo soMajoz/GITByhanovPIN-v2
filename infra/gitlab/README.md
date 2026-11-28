@@ -1,13 +1,11 @@
 # Локальный GitLab
 
-Регистрация на gitlab.com недоступна, поэтому для лабораторных подготовлен
-локальный GitLab Self-Managed с Runner и Container Registry.
+Из-за региональных ограничений регистрация на gitlab.com недоступна. Для
+лабораторных используется локальный GitLab Self-Managed.
 
-Стенд пока не запускался: Docker Engine остановлен, свободно около 1–2 ГиБ RAM.
-Для запуска освободите ресурсы (GitLab требуется минимум 8 ГиБ памяти,
-CI jobs — дополнительно) и запустите Docker с Linux containers.
-GitLab Docker официально поддерживает Linux; при проблемах Docker Desktop
-используйте Debian VM. Данные сохраняются в именованных Docker volumes.
+Стенд запущен и проверен в Docker Desktop. Он публикует GitLab по адресу
+`http://gitlab.localhost:8080`, SSH на порту `2222` и Container Registry на
+порту `5050`. Данные хранятся в именованных Docker volumes.
 
 Из этой папки:
 
@@ -19,11 +17,7 @@ docker compose logs --tail 100 gitlab
 ```
 
 После статуса healthy откройте http://gitlab.localhost:8080.
-Если имя не разрешается, добавьте 127.0.0.1 gitlab.localhost в hosts.
-Первый вход: root; начальный пароль смотрится локально командой
-`docker compose exec gitlab cat /etc/gitlab/initial_root_password`.
-Смените его; не включайте пароль в Git или отчёт.
-Создайте локального пользователя студента и учебные проекты.
+На Windows имя `gitlab.localhost` должно разрешаться в `127.0.0.1`.
 
 Создайте Runner в UI, разрешите jobs без тегов, затем зарегистрируйте его:
 
@@ -33,13 +27,17 @@ docker compose --profile runner up -d runner
 ```
 
 Authentication token вводится интерактивно. Конфигурация с ним остаётся
-в Docker volume. Runner использует privileged dind и общую сеть skv-lab.
+в Docker volume. Runner использует Docker executor, privileged для Docker-in-
+Docker и общую сеть `skv-lab`. `clone_url` в шаблоне направляет клонирование
+проекта на внутренний адрес `http://gitlab:8080`.
+
+В настройках CI/CD проекта задайте переменную `LAB` со значением `1002_lab`.
+Она выбирает CI-конфигурацию в корневом `.gitlab-ci.yml`; для запуска другой
+лабораторной укажите её папку в переменной `LAB` при создании pipeline.
+
 HTTP Registry gitlab.localhost:5050 предназначен только для локального стенда;
 в CI dind уже указан соответствующий insecure-registry. Для push с хоста
-этот адрес нужно отдельно разрешить в Docker Engine, либо настроить HTTPS.
-Автоматически настройки Docker хоста не менялись.
-
-В основном проекте переменная LAB выбирает CI лабораторной (по умолчанию 1002_lab).
+используйте внутреннюю сеть стенда или настройте HTTPS.
 При переносе одной папки в отдельный GitLab-проект задайте LAB_DIR=.
 Для Node.js замените пути cache 0702_lab/ на ./.
 
@@ -47,9 +45,9 @@ HTTP Registry gitlab.localhost:5050 предназначен только для
 docker compose --profile runner stop
 ```
 
-Остановка сохраняет данные. Успешные MR/CI/Registry нужно подтвердить после
-реального запуска. Для независимого ревью нужен реальный второй участник.
-Protected Environments и approvals могут зависеть от лицензии GitLab.
+Остановка сохраняет данные. Успешные pipeline и публикацию образа подтверждайте
+по результатам GitLab. Для независимого ревью требуется второй участник.
+Protected Environments и approvals могут зависеть от редакции GitLab.
 
 Документация: https://docs.gitlab.com/install/docker/installation/
 и https://docs.gitlab.com/runner/register/ .
