@@ -6,9 +6,9 @@
 
 ## Сведения о студенте и выполнении
 
-Работа выполнена локально: remote-репозитории заменены bare-репозиториями, ссылок на GitLab нет.
+Регистрация на gitlab.com недоступна из используемого региона; локальный GitLab Self-Managed используется как серверная платформа (инструкция: `../infra/gitlab/README.md`).
 
-**Статус:** Node.js-приложение и `.gitlab-ci.yml` с окружениями готовы. Приложение проверено локально. Review Apps, Protected Environments и переменные GitLab требуют настройки в GitLab.
+**Статус:** pipeline №6 в локальном GitLab завершился успешно: тест, сборка/публикация образа и демонстрационный staging job. Реальный внешний сервис не развёртывался. Production оставлен ручным; Review App и Protected Environments не проверялись.
 
 ## Что сделано
 - `package.json`, `index.js` (маршруты `/`, `/health`), `test.js`, `Dockerfile`.
@@ -16,9 +16,10 @@
 - Ветка `feature/add-version-endpoint` с маршрутом `/version`. Локально проверены `/health`, `/version` и `/`.
 
 ## Не выполнено (нужен GitLab)
-- Конфигурация Review App (`deploy_review`, `stop_review_app`) подготовлена; запуск на сервере не проверен.
+- Конфигурация Review App (`deploy_review`, `stop_review_app`) подготовлена, но MR-пайплайн не запускался.
 - Protected Environments, переменные с областью видимости и откат через интерфейс не настраивались.
-- `node_modules/` исключён корневым `.gitignore`. Локально выполнены HTTP-проверки `/`, `/health`, `/version`.
+-
+ode_modules/` исключён корневым `.gitignore`. Локально выполнены HTTP-проверки `/`, `/health`, `/version`.
 
 ## Ответы на контрольные вопросы
 
@@ -32,11 +33,3 @@
 8. Переменные ограничиваются полем Environment scope при создании.
 9. История деплоев: Deployments, Environments. Откат — кнопка Rollback у предыдущего деплоя.
 10. **Continuous Deployment** выкатывает каждый успешный коммит в production автоматически. **Continuous Delivery** готовит релиз автоматически, а в production выкатывает вручную.
-
-## Локальный GitLab
-
-В связи с недоступностью регистрации на gitlab.com из используемого региона
-для серверной части выбран локальный GitLab Self-Managed. Подготовлен стенд
-с GitLab, Runner и Container Registry: `../infra/gitlab/compose.yml`.
-На момент подготовки Docker Engine остановлен и свободно около 1–2 ГиБ RAM,
-поэтому стенд ещё не запущен. MR, CI/CD и серверные настройки пока не подтверждены.

@@ -6,16 +6,16 @@
 
 ## Сведения о студенте и выполнении
 
-Работа выполнена локально: remote-репозитории заменены bare-репозиториями, ссылок на GitLab нет.
+Регистрация на gitlab.com недоступна из используемого региона; локальный GitLab Self-Managed используется как серверная платформа (инструкция: `../infra/gitlab/README.md`).
 
-**Статус:** Часть 1, Часть 2 и задание раздела 5 выполнены локально. Merge Request не создавался (нет GitLab).
+**Статус:** операции с коммитами, ветками, конфликтами и rebase описаны в `history.txt`. Текущая серверная ветка `main` опубликована в GitHub и локальном GitLab; лабораторные feature-ветки как удалённые refs не публиковались.
 
 ## Что сделано
 - Ветки `feature/payment`, `feature/notifications`, `feature/database`, `feature/third`, `release/v1.0`.
 - Слияние без конфликта (`--no-ff`). Слияние с конфликтом и ручное разрешение (`merge: resolve conflict...`).
 - Rebase `feature/database` на `main` с конфликтом и `rebase --continue`.
 - Задание раздела 5: коммиты first/second/third, `diff.txt`, откат через `git revert`, rebase `feature/third` на `main`, fast-forward слияние в `main`.
-- История сохранена в `history.txt`. Ветки отправлены на `remotes/hello-git.git`.
+- История упражнений сохранена в `history.txt`; bare remote `remotes/hello-git.git` больше не используется.
 
 ## Отличия и решения
 - В конфликте `config.txt` оставлены все три строки (MySQL, SQLite, PostgreSQL). Выбор студента.
@@ -33,11 +33,3 @@
 7. **release** фиксирует версию для выпуска и даёт время на исправления, не блокируя develop.
 8. `git push --all origin` отправляет все локальные ветки.
 9. Rebase на общей ветке переписывает хеши коммитов, и у других участников история расходится.
-
-## Локальный GitLab
-
-В связи с недоступностью регистрации на gitlab.com из используемого региона
-для серверной части выбран локальный GitLab Self-Managed. Подготовлен стенд
-с GitLab, Runner и Container Registry: `../infra/gitlab/compose.yml`.
-На момент подготовки Docker Engine остановлен и свободно около 1–2 ГиБ RAM,
-поэтому стенд ещё не запущен. MR, CI/CD и серверные настройки пока не подтверждены.

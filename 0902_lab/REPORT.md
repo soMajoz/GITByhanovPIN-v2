@@ -6,12 +6,12 @@
 
 ## Сведения о студенте и выполнении
 
-Работа выполнена локально: remote-репозитории заменены bare-репозиториями, ссылок на GitLab нет.
+Регистрация на gitlab.com недоступна из используемого региона; локальный GitLab Self-Managed используется как серверная платформа (инструкция: `../infra/gitlab/README.md`).
 
-**Статус:** Git Flow и GitLab Flow выполнены локально. Ветки окружений и Merge Request не создавались.
+**Статус:** Git Flow описан в локальной истории; pipeline №8 проверил тест GitLab Flow. Ветки `staging`/`production` и Merge Request в локальном GitLab не создавались.
 
 ## Что сделано
-- Git Flow (`0902_lab`): `develop`, `feature/user-authentication`, `release/v1.0.0` (тег `v1.0.0`), `hotfix/critical-bug` (тег `v1.0.1`). Все слияния `--no-ff`, ветки отправлены на remote.
+- Git Flow (`0902_lab`): операции с `develop`, `feature/user-authentication`, `release/v1.0.0` и `hotfix/critical-bug` описаны в истории. В текущих remotes эти ветки не опубликованы; доступны только в материалах лабораторной.
 - `COMPARISON.md` в корне проекта с таблицей сравнения стратегий.
 - GitLab Flow (`0902_gitlabflow-lab`): `feature/add-calculator` с `calc.py`, `.gitlab-ci.yml` (test, deploy_staging, deploy_production manual), слияние в `main`.
 - Проверка: `calc.py`, `add(1, 2) == 3`.
@@ -33,11 +33,3 @@
 8. Feature-флаги скрывают недоделанную функцию в production без отдельной ветки.
 9. Для стартапа лучше Trunk-based или GitLab Flow: мало процессов и быстрые релизы.
 10. Git Flow выбирают для больших команд и проектов с плановыми релизами и версиями.
-
-## Локальный GitLab
-
-В связи с недоступностью регистрации на gitlab.com из используемого региона
-для серверной части выбран локальный GitLab Self-Managed. Подготовлен стенд
-с GitLab, Runner и Container Registry: `../infra/gitlab/compose.yml`.
-На момент подготовки Docker Engine остановлен и свободно около 1–2 ГиБ RAM,
-поэтому стенд ещё не запущен. MR, CI/CD и серверные настройки пока не подтверждены.

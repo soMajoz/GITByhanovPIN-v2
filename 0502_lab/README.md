@@ -9,4 +9,4 @@ python test.py
 
 Хуки проверяют синтаксис Python, секреты, Markdown и формат сообщения коммита.
 post-commit сохраняет уведомление в commit.log. CI содержит lint, test, build,
-проверку Markdown и security_scan. Серверные проверки ещё не запускались.
+проверку Markdown и security_scan. Pipeline лабораторной проверен в локальном GitLab.

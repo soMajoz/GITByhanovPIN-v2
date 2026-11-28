@@ -6,9 +6,9 @@
 
 ## Сведения о студенте и выполнении
 
-Работа выполнена локально: remote-репозитории заменены bare-репозиториями, ссылок на GitLab нет.
+Регистрация на gitlab.com недоступна из используемого региона; локальный GitLab Self-Managed используется как серверная платформа (инструкция: `../infra/gitlab/README.md`).
 
-**Статус:** приложение, тесты и `.gitlab-ci.yml` готовы. Тесты и lint проверены локально. Пайплайн на GitLab не запускался.
+**Статус:** pipeline №5 в локальном GitLab: lint, build, tests, integration tests и coverage прошли; разрешённый к падению `security_scan` завершился с ошибкой. Ручной staging job прошёл, production job оставлен ручным.
 
 ## Что сделано
 - `app.py` (Flask: `/` и `/health`), `tests/test_app.py` (2 теста), `requirements.txt`.
@@ -32,11 +32,3 @@
 8. Переменные задаются в Settings, CI/CD, Variables, с флагами Protected и Masked.
 9. `allow_failure: true` позволяет джобе упасть, не останавливая пайплайн.
 10. Расписание задаётся в CI/CD, Schedules, с cron-выражением.
-
-## Локальный GitLab
-
-В связи с недоступностью регистрации на gitlab.com из используемого региона
-для серверной части выбран локальный GitLab Self-Managed. Подготовлен стенд
-с GitLab, Runner и Container Registry: `../infra/gitlab/compose.yml`.
-На момент подготовки Docker Engine остановлен и свободно около 1–2 ГиБ RAM,
-поэтому стенд ещё не запущен. MR, CI/CD и серверные настройки пока не подтверждены.

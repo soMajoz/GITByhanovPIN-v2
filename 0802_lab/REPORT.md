@@ -6,20 +6,20 @@
 
 ## Сведения о студенте и выполнении
 
-Работа выполнена локально: remote-репозитории заменены bare-репозиториями, ссылок на GitLab нет.
+Регистрация на gitlab.com недоступна из используемого региона; локальный GitLab Self-Managed используется как серверная платформа (инструкция: `../infra/gitlab/README.md`).
 
-**Статус:** submodules и LFS выполнены локально. Container Registry вынесен в отдельную папку, см. ниже.
+**Статус:** submodule и LFS проверены с локальным GitLab; pipeline №7 сборки, тестирования и публикации Container Registry завершился успешно.
 
 ## Что сделано
-- Родительский проект `parent-project.git`, библиотека `shared-library.git`, submodule `libs/shared`. Клонирование проверено через `--recurse-submodules`.
-- Обновление submodule: коммит `feat: add multiply function` в библиотеке, затем `chore: update shared-library submodule` в родителе.
+- `0802_lab/libs/shared` — git-submodule из локального проекта `root/shared-library`. Клонирование родительского проекта с `--recurse-submodules` проверено.
+- Коммит `feat: add multiply function` отправлен в библиотеку; родительский gitlink указывает на этот коммит.
 - Git LFS: `.gitattributes` (`*.png`, `*.pdf` и др.), файлы `sample.png` и `document.pdf` по 10 МБ в LFS. Команды `git lfs ls-files` и `git lfs push --all` выполнены.
 - Оба файла содержат одинаковые нули, поэтому у них один LFS-объект.
 
 ## Отличия и не выполненное
-- Для submodule по пути `file://` понадобился `-c protocol.file.allow=always`.
-- Контейнер-реестр лежит в `0802_container-registry-lab`: `Dockerfile`, `app.py`, `.gitlab-ci.yml` (build, test, publish). Репозиторий запушен. Docker-демон в системе не запущен, поэтому образ не собирался и джобы не выполнялись.
-- Задание раздела 5 (несколько submodule, `git submodule update --remote`, Container Registry в CI) не выполнялось.
+- URL submodule указывает на локальный GitLab; его clone URL не доступен без запущенного стенда.
+- Container Registry реализован в `0802_container-registry-lab`; pipeline №7 собрал, протестировал и опубликовал образ в локальный реестр.
+- Задание с несколькими submodule и обновлением через `git submodule update --remote` не выполнялось.
 
 ## Ответы на контрольные вопросы
 
@@ -33,11 +33,3 @@
 8. `docker login`, `docker build -t $CI_REGISTRY_IMAGE:$TAG .`, затем `docker push`.
 9. **Submodules** хранят ссылку на чужой репозиторий и требуют отдельных коммитов. **Subtree** копирует код в основной репозиторий.
 10. `docker pull $CI_REGISTRY_IMAGE:<tag>` в другом проекте, с логином в реестр при закрытом доступе.
-
-## Локальный GitLab
-
-В связи с недоступностью регистрации на gitlab.com из используемого региона
-для серверной части выбран локальный GitLab Self-Managed. Подготовлен стенд
-с GitLab, Runner и Container Registry: `../infra/gitlab/compose.yml`.
-На момент подготовки Docker Engine остановлен и свободно около 1–2 ГиБ RAM,
-поэтому стенд ещё не запущен. MR, CI/CD и серверные настройки пока не подтверждены.

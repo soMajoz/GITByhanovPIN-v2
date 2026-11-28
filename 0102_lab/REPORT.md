@@ -6,18 +6,18 @@
 
 ## Сведения о студенте и выполнении
 
-Работа выполнена локально: remote-репозитории заменены bare-репозиториями, ссылок на GitLab нет.
+Регистрация на gitlab.com недоступна из используемого региона; локальный GitLab Self-Managed используется как серверная платформа (инструкция: `../infra/gitlab/README.md`).
 
-**Статус:** локальная часть выполнена. Подключение к GitLab и SSH-ключ нужно выполнить студенту самостоятельно.
+**Статус:** ветка `main` отправлена в GitHub (`origin`) и локальный GitLab (`gitlab`). Для обоих remotes использован HTTPS; SSH-ключ не настраивался.
 
 ## Что сделано
 - `git init -b main`, файл `README.md`, коммит `feat: add README.md with project description`.
 - `.gitignore` по методичке, коммит `chore: add .gitignore`.
-- Remote `origin` и `git push -u origin main` выполнены на локальный bare-репозиторий `remotes/hello-git.git` (вместо gitlab.com).
+- `origin` указывает на GitHub, `gitlab` — на локальный проект Self-Managed GitLab; `main` отправлена в оба репозитория.
 
 ## Отличия от методички
-- Git 2.45 на Windows вместо Debian. VS Code и SSH-ключ не настраивались.
-- Вместо gitlab.com использован локальный bare-репозиторий.
+- Git 2.45 на Windows вместо Debian. SSH-ключ не настраивался; для GitLab использован HTTPS.
+- Из-за регионального ограничения регистрации использован локальный GitLab Self-Managed.
 - Автор коммитов: Быханов Михаил Сергеевич.
 
 ## Ответы на контрольные вопросы
@@ -30,11 +30,3 @@
 6. **`.gitignore`** исключает из отслеживания служебные файлы, например `.DS_Store`, `Thumbs.db`, `*.log`, `.vscode/`.
 7. Связь делается командой `git remote add origin <url>`, затем `git push -u origin main`.
 8. **`git fetch`** только загружает изменения, **`git pull`** загружает их и сливает с текущей веткой.
-
-## Локальный GitLab
-
-В связи с недоступностью регистрации на gitlab.com из используемого региона
-для серверной части выбран локальный GitLab Self-Managed. Подготовлен стенд
-с GitLab, Runner и Container Registry: `../infra/gitlab/compose.yml`.
-На момент подготовки Docker Engine остановлен и свободно около 1–2 ГиБ RAM,
-поэтому стенд ещё не запущен. MR, CI/CD и серверные настройки пока не подтверждены.
