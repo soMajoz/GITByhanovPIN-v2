@@ -1,2 +1,0 @@
-* 6f8480f feat: add /version endpoint
-* 61a3cde feat: add application with staging and production environments
