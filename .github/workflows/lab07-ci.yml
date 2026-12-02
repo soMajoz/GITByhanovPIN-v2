@@ -1,0 +1,79 @@
+# Лаб. 7 (GitHub Actions): аналог 0702_lab/.gitlab-ci.yml
+name: lab07-ci
+
+on:
+  pull_request:
+    paths: ['0702_lab/**', '.github/workflows/lab07-ci.yml']
+  push:
+    branches: [main]
+    paths: ['0702_lab/**', '.github/workflows/lab07-ci.yml']
+  workflow_dispatch:
+
+env:
+  APP_VERSION: "1.0.0"
+
+defaults:
+  run:
+    working-directory: 0702_lab
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: npm
+          cache-dependency-path: 0702_lab/package-lock.json
+      - run: |
+          npm install
+          npm test
+
+  build_and_publish:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Вход в GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Сборка и публикация образа
+        run: |
+          IMAGE=ghcr.io/$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')/lab07
+          docker build -t "$IMAGE:$GITHUB_SHA" .
+          docker tag "$IMAGE:$GITHUB_SHA" "$IMAGE:latest"
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:latest"
+
+  deploy_staging:
+    runs-on: ubuntu-latest
+    needs: build_and_publish
+    environment:
+      name: staging
+      url: https://staging.example.com
+    steps:
+      - run: |
+          echo "Deploying to Staging..."
+          echo "Environment: staging"
+          echo "Staging deployment complete"
+
+  deploy_production:
+    runs-on: ubuntu-latest
+    needs: deploy_staging
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    environment:
+      name: production
+      url: https://production.example.com
+    steps:
+      - run: |
+          echo "Deploying to Production..."
+          echo "Version: $APP_VERSION"
+          echo "Production deployment complete"

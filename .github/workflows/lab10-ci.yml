@@ -1,0 +1,94 @@
+# Лаб. 10 (GitHub Actions): аналог 1002_lab/.gitlab-ci.yml
+name: lab10-ci
+
+on:
+  pull_request:
+    paths: ['1002_lab/**', '.github/workflows/lab10-ci.yml']
+  push:
+    branches: [main]
+    paths: ['1002_lab/**', '.github/workflows/lab10-ci.yml']
+  workflow_dispatch:
+
+env:
+  APP_VERSION: "1.0.0"
+
+defaults:
+  run:
+    working-directory: 1002_lab
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install flake8 black
+          flake8 src/ --max-line-length=120 --statistics
+          black --check src/ tests/
+
+  test:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install -r requirements.txt pytest pytest-cov
+          python -m pytest tests/ -v --cov=src/ --cov-report=term --cov-report=xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report
+          path: 1002_lab/coverage.xml
+          retention-days: 7
+
+  build_image:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Сборка и публикация образа
+        run: |
+          IMAGE=ghcr.io/$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')/lab10
+          docker build -t "$IMAGE:$GITHUB_SHA" .
+          docker tag "$IMAGE:$GITHUB_SHA" "$IMAGE:latest"
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:latest"
+
+  deploy_staging:
+    runs-on: ubuntu-latest
+    needs: build_image
+    environment:
+      name: staging
+      url: https://staging.todo-api.example.com
+    steps:
+      - run: |
+          echo "Deploying to Staging..."
+          sleep 3
+
+  deploy_production:
+    runs-on: ubuntu-latest
+    needs: deploy_staging
+    if: github.event_name == 'workflow_dispatch'
+    environment:
+      name: production
+      url: https://todo-api.example.com
+    steps:
+      - run: |
+          echo "Deploying to Production..."
+          echo "Version: $APP_VERSION"
+          sleep 3

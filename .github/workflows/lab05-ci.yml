@@ -1,0 +1,71 @@
+# Лаб. 5 (GitHub Actions): аналог 0502_lab/.gitlab-ci.yml
+name: lab05-ci
+
+on:
+  pull_request:
+    paths: ['0502_lab/**', '.github/workflows/lab05-ci.yml']
+  push:
+    branches: [main, develop]
+    paths: ['0502_lab/**', '.github/workflows/lab05-ci.yml']
+
+defaults:
+  run:
+    working-directory: 0502_lab
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Проверка синтаксиса Python-файлов
+        run: find . -name "*.py" -type f -exec python3 -m py_compile {} \;
+
+  test:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Запуск тестов
+        run: |
+          if [ -f "test.py" ]; then
+            python3 test.py
+          else
+            echo "Тесты не найдены"
+          fi
+
+  coverage:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Отчёт о покрытии
+        run: |
+          pip install coverage
+          coverage run -m unittest discover || echo "No unit tests"
+          coverage report || echo "Coverage report not available"
+
+  build:
+    runs-on: ubuntu-latest
+    needs: [lint, test]
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Сборка приложения
+        run: |
+          mkdir -p dist
+          echo "App version: 1.0.0" > dist/version.txt
+          echo "Build date: $(date)" >> dist/version.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: 0502_lab/dist/
+          retention-days: 30

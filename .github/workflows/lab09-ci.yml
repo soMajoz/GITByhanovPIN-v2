@@ -1,0 +1,47 @@
+# Лаб. 9 (GitHub Actions): аналог 0902_gitlabflow-lab/.gitlab-ci.yml
+name: lab09-ci
+
+on:
+  pull_request:
+    paths: ['0902_gitlabflow-lab/**', '.github/workflows/lab09-ci.yml']
+  push:
+    branches: [main]
+    paths: ['0902_gitlabflow-lab/**', '.github/workflows/lab09-ci.yml']
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: 0902_gitlabflow-lab
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          echo "Running tests..."
+          python -c "from calc import Calculator; c=Calculator(); assert c.add(1,2)==3"
+          echo "Tests passed!"
+
+  deploy_staging:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: staging
+      url: https://staging.example.com
+    steps:
+      - run: echo "Deploying to Staging..."
+
+  deploy_production:
+    runs-on: ubuntu-latest
+    needs: deploy_staging
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    environment:
+      name: production
+      url: https://production.example.com
+    steps:
+      - run: echo "Deploying to Production..."
