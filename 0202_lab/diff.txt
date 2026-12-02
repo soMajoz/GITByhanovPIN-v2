@@ -1,10 +1,10 @@
-diff --git a/features.txt b/features.txt
-index 01070de..3853fc4 100644
---- a/features.txt
-+++ b/features.txt
-@@ -6,3 +6,5 @@
+diff --git a/0202_lab/features.txt b/0202_lab/features.txt
+index 76e6f2c..552fc43 100644
+--- a/0202_lab/features.txt
++++ b/0202_lab/features.txt
+@@ -5,3 +5,5 @@
+ 4. Оплата банковской картой
  5. История платежей
  6. Система уведомлений
- первая фича
++первая фича
 +вторая фича
-+третья фича
