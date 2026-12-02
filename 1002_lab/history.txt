@@ -1,0 +1,15 @@
+*   a13d5eb Merge branch 'release/v1.0.0' into 'develop'
+|\  
+| | *   6e2fe3a Merge branch 'release/v1.0.0'
+| | |\  
+| | |/  
+| |/|   
+| * | be3ff2a chore(release): bump version to 1.0.0
+|/ /  
+* |   8511c7b Merge branch 'feature/add-categories' into 'develop'
+|\ \  
+| |/  
+|/|   
+| * 5b4746a feat: add categories listing endpoint
+|/  
+* 9ed2b83 feat: initial project setup with FastAPI
