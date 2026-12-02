@@ -8,7 +8,7 @@
 
 Работа выполнена в репозитории GITByhanovPIN. `origin` — GitHub. Подключения к gitlab.com нет; локальный GitLab не подключён как remote в этом репозитории.
 
-**Статус:** частично. LFS выполнен. Submodule в репозитории есть, но не инициализирован: URL указывает на `gitlab.localhost:8080`, а этого сервера здесь нет.
+**Статус:** LFS и submodule выполнены. Библиотека `shared-library` — отдельный репозиторий [soMajoz/shared-library](https://github.com/soMajoz/shared-library) (коммиты `feat: initial library implementation`, `feat: add multiply function`). Submodule `0802_lab/libs/shared` указывает на него.
 
 ## Что сделано
 - Git LFS: `.gitattributes` (`*.png`, `*.pdf`, `*.jpg`, `*.jpeg`, `*.gif`, `*.psd`, `*.zip`, `*.mp4`). Файлы `sample.png` и `document.pdf` по 10 МБ хранятся как LFS-указатели (`git lfs ls-files` показывает оба).
@@ -16,7 +16,6 @@
 - Контейнер-реестр: `0802_container-registry-lab/` (Dockerfile, app.py, requirements.txt). CI на GitHub — `.github/workflows/lab08-ci.yml`: сборка, тест образа на PR, публикация в `ghcr.io` на `main`.
 
 ## Не выполнено
-- `git submodule update --init` невозможно, пока URL не указывает на доступный репозиторий.
 - Второй submodule `shared-assets`, submodule из стороннего репозитория, `git submodule update --remote` в CI.
 - `*.mp3` в `.gitattributes`, проверка LFS в CI.
 - Использование образа из другого проекта.
