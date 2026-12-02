@@ -25,7 +25,7 @@
   8. Ветка релиза — см. отличия.
 
 ## Отличия и решения
-- **Конфликт в `config.txt`.** В `main` уже стояла строка `database: MySQL`, поэтому коммит методички `database: MySQL` оказался бы пустым и конфликта бы не было. На `main` записано `database: MySQL 8.0`. В разрешённом конфликте оставлены `database: MySQL 8.0` и `database: PostgreSQL`; SQLite из ветки удалён.
+- **Конфликт в `config.txt`.** На `main` записано `database: MySQL 8.0` вместо `database: MySQL`, чтобы конфликт возник. В разрешённом конфликте оставлены `database: MySQL 8.0` и `database: PostgreSQL`; SQLite из ветки удалён.
 - **Ветка `release` (задание 8).** Создать её нельзя: существует `release/v1.0`, и git не допускает `refs/heads/release` рядом с `refs/heads/release/...`. Используется `release/v1.0`.
 - **Откат (задание 5).** Выполнен через `git revert`, а не `reset --hard`: коммиты уже опубликованы в `origin`, переписывать историю не нужно.
 - **Слияние `feature/third` (задание 7).** Выполнено через `--no-ff`, потому что в `main` уже были новые коммиты (revert и исправление). Fast-forward был бы невозможен.

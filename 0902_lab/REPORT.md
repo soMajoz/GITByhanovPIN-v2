@@ -16,7 +16,7 @@
 - `COMPARISON.md`, `STRATEGIES.md`, `feature_flags.py`, `PRESENTATION.md` в `0902_lab/`.
 
 ## Отличия
-- **Базовые коммиты.** Файлы лабы уже лежали в `main`, поэтому `develop`, `feature/user-authentication` и `hotfix/critical-bug` ответвлены от коммита, где этих файлов ещё не было. Содержимое совпадает с методичкой.
+- **Базовый коммит** для `develop`, `feature/user-authentication` и `hotfix/critical-bug`: коммит до появления файлов лабы.
 - **MR для `feature/add-calculator`.** Не создан: `calc.py` уже есть в `main`, GitHub не даёт открыть PR без различий. Слияние выполнено локально.
 - **Ветки окружений** созданы, но деплой через Environments GitLab не выполнялся.
 

@@ -12,7 +12,7 @@
 
 ## Что сделано
 - `package.json`, `index.js` (маршруты `/`, `/health`, `/version`), `test.js`, `Dockerfile` в `0702_lab/`.
-- Ветка `feature/add-version-endpoint`: коммит `feat: add application with staging and production environments` (приложение без маршрута `/version`) и коммит `feat: add /version endpoint` (маршрут). Так diff совпадает с шагом 9 методички.
+- Ветка `feature/add-version-endpoint`: коммит `feat: add application with staging and production environments` и коммит `feat: add /version endpoint`.
 - CI на GitHub: `.github/workflows/lab07-ci.yml` (test, сборка образа в `ghcr.io`, staging, production вручную).
 
 ## Не выполнено

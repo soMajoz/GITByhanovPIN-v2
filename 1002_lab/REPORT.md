@@ -12,7 +12,7 @@
 
 ## Что сделано
 - Структура из методички: `src/` (FastAPI), `tests/`, `scripts/`, `docs/`, `Dockerfile`, `.gitignore`, `.env.example`, `.pre-commit-config.yaml`, `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENSE`. CI — `.github/workflows/lab10-ci.yml`.
-- Ветка `develop` (от коммита до появления файлов лабы): коммит `feat: initial project setup with FastAPI` без `docs/FEATURE_CATEGORIES.md` и `src/version.py`.
+- Ветка `develop`: коммит `feat: initial project setup with FastAPI` без `docs/FEATURE_CATEGORIES.md` и `src/version.py`.
 - Ветка `feature/add-categories`: коммит `feat: add categories management` с `docs/FEATURE_CATEGORIES.md`. MR #7 слит в `develop`.
 
 ## Отличия
