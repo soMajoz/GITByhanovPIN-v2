@@ -1,9 +1,136 @@
-*   0499ff9 Merge branch 'feature/calculator' into 'main'
+*   f8e890d Merge pull request #11 from soMajoz/fix/lab5-hooks-badge-version
 |\  
-| * 06fe5c1 feat: add calculator add function
+| * 1f591c6 fix(lab5): make hooks executable, add pipeline badge, align CI version
 |/  
-*   b4c559e Merge branch 'feature/add_contributor' into 'main'
+*   019748c Merge remote-tracking branch 'upstream/main'
 |\  
-| * c9b0c73 docs: add self to contributors
+| * 28a4928 docs: add CONTRIBUTORS.md
+*   5298839 Merge pull request #10 from soMajoz/feature/add-version-endpoint
+|\  
+| * e4f2a91 feat: add /version endpoint
+| * 2050277 feat: add application with staging and production environments
+* |   5825415 Merge pull request #9 from soMajoz/feature/add-health-check
+|\ \  
+| * | 622159d docs: add health check description
+|/ /  
+| | * d5b27a7 feat: new message
+| | * 801a0c7 docs: clean commit 4
+| | * 5d3e6c7 feat: clean commit 3
+| | * b8c791a docs: clean commit 2
+| | * 719f743 feat: clean commit 1
+| |/  
+|/|   
+| | * d36e937 docs: update line 5 with description
+| | * 1702fd8 feat: add lines 1-3
+| |/  
+|/|   
+* |   7ba109d Merge branch 'feature/add-calculator'
+|\ \  
+| * | 2e85c1f feat: add calculator module
+* | |   b0ef467 Merge branch 'hotfix/critical-bug'
+|\ \ \  
+* \ \ \   19f2ce1 Merge branch 'release/v1.0.0'
+|\ \ \ \  
+* | | | | 7a9148c docs(lab2): align report and history with repository
+* | | | |   cd47a81 Merge branch 'feature/third'
+|\ \ \ \ \  
+| * | | | | 7f607db feat: add third feature
+|/ / / / /  
+* | | | | 49d94ba feat: add fixed feature
+* | | | | 36a0f51 Revert "feat: add second feature"
+* | | | | bc80e96 docs: add diff of last two commits
+* | | | | d996736 feat: add second feature
+* | | | | 4aa03c3 feat: add first feature
+* | | | |   c31dfe5 Merge pull request #5 from soMajoz/release/v1.0
+|\ \ \ \ \  
+| * | | | | 138acd5 chore(release): bump version to 1.0.0
+* | | | | |   c0689b2 Merge pull request #4 from soMajoz/feature/database
+|\ \ \ \ \ \  
+| |/ / / / /  
+|/| | | | |   
+| * | | | | 0e4ffbb feat(db): add database configuration
+|/ / / / /  
+* | | | | a52c1c5 fix(db): change default database to MySQL
+* | | | |   e0f47d8 merge: resolve conflict between payment and notifications
+|\ \ \ \ \  
+| * | | | | 10a279e feat(notifications): add 2FA and notification system
+* | | | | |   7a93a14 Merge branch 'feature/payment'
+|\ \ \ \ \ \  
+| |/ / / / /  
+|/| | | | |   
+| * | | | | 801962a feat(payment): add payment and history features
+|/ / / / /  
+* | | | | 4895ab8 feat: add features.txt with core features
+* | | | |   27ab1d4 Merge pull request #3 from soMajoz/fix/lab08-latest-tag
+|\ \ \ \ \  
+| * | | | | 475a49a fix(ci): tag loaded image as latest before pushing lab08
+|/ / / / /  
+* | | | |   3888879 Merge pull request #2 from soMajoz/fix/deploy-workdir
+|\ \ \ \ \  
+| * | | | | 17800b4 fix(ci): set working directory for deploy jobs without checkout
+|/ / / / /  
+* | | | |   aa909e4 Merge pull request #1 from soMajoz/ci-test
+|\ \ \ \ \  
+| * | | | | 3689eac ci: add GitHub Actions workflows for labs 5-10
+|/ / / / /  
+* | | | | def25b4 docs: align lab reports with verified runs
+* | | | | 53f437c feat: add shared-library submodule
+* | | | | eb26010 fix: make local GitLab CI runnable
+* | | | | 8c476de fix: correct lab files and prepare local GitLab
+| | | | | * b4005a2 feat: add app function
+| | | | | * 7ec8010 Revert "fix: corrupt data"
+| | | | | * f380df1 fix: corrupt data
+| | | | | * c66cca7 feat: add important data
+| | | | | * 86e14b4 feat: add file3
+| | | | | * e4b7568 feat: add file2
+| | | | | * 8ec1059 feat: add file1
+| | | | | | * ff4282c feat: add categories management
+| | | | | | * 6efd85b feat: initial project setup with FastAPI
+| | | | | | *   28712af Merge branch 'hotfix/critical-bug' into develop
+| | | | | | |\  
+| | | |_|_|_|/  
+| | |/| | | |   
+| | * | | | | d524a4f fix: resolve critical authentication bug
+| | | | | | *   30ab971 Merge branch 'release/v1.0.0' into develop
+| | | | | | |\  
+| | |_|_|_|_|/  
+| |/| | | | |   
+| * | | | | | 56d355e chore(release): bump version to 1.0.0
+| | |_|_|_|/  
+| |/| | | |   
+| * | | | |   7145b69 Merge pull request #6 from soMajoz/feature/user-authentication
+| |\ \ \ \ \  
+| | |/ / / /  
+| |/| | | |   
+| | * | | | 1e93373 feat: add user authentication module
+| |/ / / /  
+| | | | | *   58bd4c9 On main: local-github-ci-and-reports
+| |_|_|_|/|\  
+|/| | | | | | 
+| | | | | | * bbdd7f8 untracked files on main: a76aca8 docs: fix lab numbers in report titles
+| | | | | * daa045b index on main: a76aca8 docs: fix lab numbers in report titles
+| |_|_|_|/  
+|/| | | |   
+* | | | | a76aca8 docs: fix lab numbers in report titles
+* | | | | 287b599 docs: add student info and control-question answers to all lab reports
+* | | | | 2a56b8a docs: add missing artifacts from the methodology (compose, docs, strategy, remotes)
+* | | | | 74d998e fix: rebuild lab 4 and lab 5 folders from their working branches
+| |_|_|/  
+|/| | |   
+* | | | 41ad951 docs: add course overview and student info
+* | | | 51be59f docs: lab 10: final project todo-api
+* | | | 9532086 docs: lab 9: GitLab Flow
+| |/ /  
+|/| |   
+* | | 3b77cc3 docs: lab 9: Git Flow
+|/ /  
+* | 92c4e8f docs: lab 8: container registry
+* | 09ba021 docs: lab 8: submodules and Git LFS
+* | a6860df docs: lab 7: environments and deployments
 |/  
-* 4946040 docs: add CONTRIBUTORS.md
+* 228d2bd docs: lab 6: multi-stage CI/CD for Flask app
+* 127d9ff docs: lab 5: git hooks and GitLab CI/CD
+* fa49f35 docs: lab 4: reset, revert, restore, amend, interactive rebase
+* 1c1194a docs: lab 3: fork, upstream, Merge Request
+* 8aa6711 docs: lab 2: ветвление, слияние, конфликты, rebase
+* 5db43b3 docs: lab 1: установка Git, первый репозиторий, remote
