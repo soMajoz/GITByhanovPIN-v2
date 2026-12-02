@@ -1,4 +1,4 @@
-# Лаб. 7 (GitHub Actions): аналог 0702_lab/.gitlab-ci.yml
+# Лаб. 7 (GitHub Actions): CI на GitHub Actions
 name: lab07-ci
 
 on:

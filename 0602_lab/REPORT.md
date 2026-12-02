@@ -12,7 +12,7 @@
 
 ## Что сделано
 - `app.py` (Flask: `/` и `/health`), `tests/test_app.py`, `requirements.txt` в `0602_lab/`.
-- `.gitlab-ci.yml` с стадиями lint, build, test, deploy, `allow_failure` для `security_scan`, `workflow: rules`. Аналог на GitHub — `.github/workflows/lab06-ci.yml`.
+- `.github/workflows/lab06-ci.yml` с стадиями lint, build, test, deploy, `allow_failure` для `security_scan`, `workflow: rules`. Аналог на GitHub — `.github/workflows/lab06-ci.yml`.
 - Ветка `feature/add-health-check` и MR #9 (GitHub Pull Request).
 
 ## Отличия

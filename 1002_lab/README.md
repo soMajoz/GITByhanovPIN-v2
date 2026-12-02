@@ -54,7 +54,7 @@ todo-api/
 ├── scripts/           # Скрипты (install-hooks.sh)
 ├── Dockerfile
 ├── requirements.txt
-├── .gitlab-ci.yml
+├── .github/workflows/lab10-ci.yml
 └── README.md
 ```
 

@@ -2,8 +2,8 @@
 
 echo "🚀 Запуск pre-push проверок..."
 
-if [ ! -f ".gitlab-ci.yml" ]; then
-    echo "⚠️  Предупреждение: файл .gitlab-ci.yml отсутствует."
+if [ ! -f ".github/workflows/lab05-ci.yml" ]; then
+    echo "⚠️  Предупреждение: файл .github/workflows/lab05-ci.yml отсутствует."
     echo "Рекомендуется добавить CI/CD для автоматизации."
 fi
 

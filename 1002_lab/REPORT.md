@@ -26,9 +26,9 @@
 
 1. Выбрана стратегия Git Flow: develop для разработки, release/v1.0.0 для выпуска, hotfix для срочных исправлений. Так видны версии и релизы.
 2. Пайплайн: lint (flake8, black), test (pytest, покрытие), build (Docker), publish, deploy в staging (авто) и production (вручную).
-3. Хуки в лабе 5 проверяют синтаксис Python и секреты (pre-commit), формат Conventional Commits (commit-msg), наличие `.gitlab-ci.yml` (pre-push).
+3. Хуки в лабе 5 проверяют синтаксис Python и секреты (pre-commit), формат Conventional Commits (commit-msg), наличие `.github/workflows/lab10-ci.yml` (pre-push).
 4. Staging деплоится автоматически из main, production — вручную.
-5. Пайплайн описан в `.gitlab-ci.yml`. Линтеры и тесты запускаются для каждого MR.
+5. Пайплайн описан в `.github/workflows/lab10-ci.yml`. Линтеры и тесты запускаются для каждого MR.
 6. Тесты на pytest: корневой эндпоинт, health, создание и получение задач, 404 для несуществующей задачи, категории.
 7. MR из feature в develop, ревью, слияние после зелёного CI.
 8. Исключены `venv/`, `__pycache__/`, `.env` и ключи (`*.pem`, `*.key`), чтобы не попали в репозиторий.
