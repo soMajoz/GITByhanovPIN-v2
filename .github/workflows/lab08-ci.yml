@@ -73,6 +73,9 @@ jobs:
 
   deploy_staging:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
     needs: publish_image
     environment:
       name: staging
