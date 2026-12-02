@@ -8,7 +8,7 @@
 
 Работа выполнена в репозитории GITByhanovPIN. `origin` — GitHub. Подключения к gitlab.com нет.
 
-**Статус:** выполнено частично. Remote `upstream` и синхронизация с ним выполнены через локальный bare-репозиторий. Fork на GitLab и Merge Request к внешнему проекту не выполнялись.
+**Статус:** выполнено. Fork, upstream, ветка с вкладом, Pull Request и слияние выполнены. Fork — `soMajoz/Hello-World` (оригинал `octocat/Hello-World`), PR [#1](https://github.com/soMajoz/Hello-World/pull/1) слит в ветку `master` форка.
 
 ## Что сделано
 - `upstream` добавлен как локальный bare-репозиторий `remotes/collab-project.git` (в папке ДЗ). В нём есть отдельный коммит `docs: add CONTRIBUTORS.md` с методичным содержимым (Иванов Иван — Ментор).
@@ -17,8 +17,9 @@
 - `history.txt`: реальный вывод `git log --oneline --graph --all`.
 
 ## Отличия и не выполненное
-- **Fork и MR.** В методичке форк делается в GitLab, а вклад отправляется через MR. Здесь upstream — локальный bare-репозиторий, поэтому MR не создавался, слияние выполнено локально.
-- **Ветка `feature/add_contributor`** не создана: строка о студенте уже была в `CONTRIBUTORS.md`.
+- **Fork.** Форк `soMajoz/Hello-World`. Ветка по умолчанию в оригинале — `master`, поэтому работа идёт в `master`.
+- **Upstream в основном репозитории** — локальный bare-репозиторий `remotes/collab-project.git`, он не привязан к GitHub.
+- **Ветка `feature/add_contributor`** в форке: коммиты `docs: add self to contributors` и `fix: correct contributors table formatting`. PR #1 в форке.
 - **Исправление формата таблицы** (`fix: correct contributors table formatting`) не потребовалось: таблица уже корректна.
 - **`CONTRIBUTORS.md` в upstream** использует пример из методички, в нашем репозитории пример заменён на «Учебный пример из методички».
 
