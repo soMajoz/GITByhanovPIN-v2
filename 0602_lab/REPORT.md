@@ -6,19 +6,20 @@
 
 ## Сведения о студенте и выполнении
 
-Регистрация на gitlab.com недоступна из используемого региона; локальный GitLab Self-Managed используется как серверная платформа (инструкция: `../infra/gitlab/README.md`).
+Работа выполнена в репозитории GITByhanovPIN. `origin` — GitHub. Подключения к gitlab.com нет; локальный GitLab не подключён как remote в этом репозитории.
 
-**Статус:** pipeline №5 в локальном GitLab: lint, build, tests, integration tests и coverage прошли; разрешённый к падению `security_scan` завершился с ошибкой. Ручной staging job прошёл, production job оставлен ручным.
+**Статус:** ветка `feature/add-health-check` выполнена по методичке: добавлена строка в `README.md`, коммит `docs: add health check description`, MR [#9](https://github.com/soMajoz/GITByhanovPIN/pull/9) слит в `main`.
 
 ## Что сделано
-- `app.py` (Flask: `/` и `/health`), `tests/test_app.py` (2 теста), `requirements.txt`.
-- `.gitlab-ci.yml`: стадии lint, build (артефакт `venv/`), test (JUnit-отчёт), deploy_staging (manual, только `main`), security_scan (`allow_failure`), `workflow: rules` (не запускать на тегах), `rules` для MR.
-- Локально: `pytest` дал 2 passed. `flake8 app.py --max-line-length=120` без замечаний после исправления.
-- Ветка `feature/add-health-check` с изменением README отправлена. MR не создавался.
+- `app.py` (Flask: `/` и `/health`), `tests/test_app.py`, `requirements.txt` в `0602_lab/`.
+- `.gitlab-ci.yml` с стадиями lint, build, test, deploy, `allow_failure` для `security_scan`, `workflow: rules`. Аналог на GitHub — `.github/workflows/lab06-ci.yml`.
+- Ветка `feature/add-health-check` и MR #9 (GitHub Pull Request).
 
 ## Отличия
-- Первая версия `app.py` не проходила flake8 (неиспользуемый `import os`, пустые строки). Исправлено отдельным коммитом `fix: satisfy flake8 ...`, чтобы lint-джоба была зелёной.
-- Образ `python:3.11-slim` используется, как в методичке. Вместо пустого `venv/` передаются wheel-артефакты зависимостей. Добавлены HTTP integration_test, Cobertura и ручной production.
+- **Артефакт сборки.** Методичка сохраняет `venv/`, в проекте артефакт — wheel-файлы зависимостей.
+- **Тест.** В GitLab-задании запускается `tests/`, в проекте — `tests/test_app.py`.
+- **Деплой.** `deploy_staging` вызывает локальный smoke-тест `scripts/smoke_deploy.py`, а не деплой на сервер.
+- **Pipeline в GitLab** в этой работе не запускался и не проверен.
 
 ## Ответы на контрольные вопросы
 

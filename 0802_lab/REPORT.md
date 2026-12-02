@@ -6,20 +6,20 @@
 
 ## Сведения о студенте и выполнении
 
-Регистрация на gitlab.com недоступна из используемого региона; локальный GitLab Self-Managed используется как серверная платформа (инструкция: `../infra/gitlab/README.md`).
+Работа выполнена в репозитории GITByhanovPIN. `origin` — GitHub. Подключения к gitlab.com нет; локальный GitLab не подключён как remote в этом репозитории.
 
-**Статус:** submodule и LFS проверены с локальным GitLab; pipeline №7 сборки, тестирования и публикации Container Registry завершился успешно.
+**Статус:** частично. LFS выполнен. Submodule в репозитории есть, но не инициализирован: URL указывает на `gitlab.localhost:8080`, а этого сервера здесь нет.
 
 ## Что сделано
-- `0802_lab/libs/shared` — git-submodule из локального проекта `root/shared-library`. Клонирование родительского проекта с `--recurse-submodules` проверено.
-- Коммит `feat: add multiply function` отправлен в библиотеку; родительский gitlink указывает на этот коммит.
-- Git LFS: `.gitattributes` (`*.png`, `*.pdf` и др.), файлы `sample.png` и `document.pdf` по 10 МБ в LFS. Команды `git lfs ls-files` и `git lfs push --all` выполнены.
-- Оба файла содержат одинаковые нули, поэтому у них один LFS-объект.
+- Git LFS: `.gitattributes` (`*.png`, `*.pdf`, `*.jpg`, `*.jpeg`, `*.gif`, `*.psd`, `*.zip`, `*.mp4`). Файлы `sample.png` и `document.pdf` по 10 МБ хранятся как LFS-указатели (`git lfs ls-files` показывает оба).
+- Submodule `libs/shared` записан в `.gitmodules` и в дереве как gitlink.
+- Контейнер-реестр: `0802_container-registry-lab/` (Dockerfile, app.py, requirements.txt). CI на GitHub — `.github/workflows/lab08-ci.yml`: сборка, тест образа на PR, публикация в `ghcr.io` на `main`.
 
-## Отличия и не выполненное
-- URL submodule указывает на локальный GitLab; его clone URL не доступен без запущенного стенда.
-- Container Registry реализован в `0802_container-registry-lab`; pipeline №7 собрал, протестировал и опубликовал образ в локальный реестр.
-- Задание с несколькими submodule и обновлением через `git submodule update --remote` не выполнялось.
+## Не выполнено
+- `git submodule update --init` невозможно, пока URL не указывает на доступный репозиторий.
+- Второй submodule `shared-assets`, submodule из стороннего репозитория, `git submodule update --remote` в CI.
+- `*.mp3` в `.gitattributes`, проверка LFS в CI.
+- Использование образа из другого проекта.
 
 ## Ответы на контрольные вопросы
 

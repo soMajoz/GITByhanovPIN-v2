@@ -6,20 +6,19 @@
 
 ## Сведения о студенте и выполнении
 
-Регистрация на gitlab.com недоступна из используемого региона; локальный GitLab Self-Managed используется как серверная платформа (инструкция: `../infra/gitlab/README.md`).
+Работа выполнена в репозитории GITByhanovPIN. `origin` — GitHub. Подключения к gitlab.com нет; локальный GitLab не подключён как remote в этом репозитории.
 
-**Статус:** Git Flow описан в локальной истории; pipeline №8 проверил тест GitLab Flow. Ветки `staging`/`production` и Merge Request в локальном GitLab не создавались.
+**Статус:** Git Flow и GitLab Flow выполнены в репозитории: ветки, MR, слияния и теги созданы, теги `v1.0.0` и `v1.0.1` на месте.
 
 ## Что сделано
-- Git Flow (`0902_lab`): операции с `develop`, `feature/user-authentication`, `release/v1.0.0` и `hotfix/critical-bug` описаны в истории. В текущих remotes эти ветки не опубликованы; доступны только в материалах лабораторной.
-- `COMPARISON.md` в корне проекта с таблицей сравнения стратегий.
-- GitLab Flow (`0902_gitlabflow-lab`): `feature/add-calculator` с `calc.py`, `.gitlab-ci.yml` (test, deploy_staging, deploy_production manual), слияние в `main`.
-- Проверка: `calc.py`, `add(1, 2) == 3`.
+- Git Flow (`0902_lab`): `develop`, `feature/user-authentication` (MR [#6](https://github.com/soMajoz/GITByhanovPIN/pull/6) в `develop`), `release/v1.0.0` (`chore(release): bump version to 1.0.0`) слит в `main` и `develop` с тегом `v1.0.0`, `hotfix/critical-bug` (`fix: resolve critical authentication bug`) слит в `main` и `develop` с тегом `v1.0.1`.
+- GitLab Flow (`0902_gitlabflow-lab/`): `feature/add-calculator` (`feat: add calculator module`) слит в `main`. Ветки `staging` и `production` созданы от `main` и запушены.
+- `COMPARISON.md`, `STRATEGIES.md`, `feature_flags.py`, `PRESENTATION.md` в `0902_lab/`.
 
 ## Отличия
-- В `COMPARISON.md` перенесены таблица и рекомендации из методички.
-- `STRATEGIES.md`, пример feature-флага и презентация сравнения стратегий присутствуют.
-- Ветки `staging` и `production` для GitLab Flow не созданы. В методичке деплой идёт через окружения GitLab.
+- **Базовые коммиты.** Файлы лабы уже лежали в `main`, поэтому `develop`, `feature/user-authentication` и `hotfix/critical-bug` ответвлены от коммита, где этих файлов ещё не было. Содержимое совпадает с методичкой.
+- **MR для `feature/add-calculator`.** Не создан: `calc.py` уже есть в `main`, GitHub не даёт открыть PR без различий. Слияние выполнено локально.
+- **Ветки окружений** созданы, но деплой через Environments GitLab не выполнялся.
 
 ## Ответы на контрольные вопросы
 

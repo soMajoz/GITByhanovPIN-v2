@@ -6,20 +6,21 @@
 
 ## Сведения о студенте и выполнении
 
-Регистрация на gitlab.com недоступна из используемого региона; локальный GitLab Self-Managed используется как серверная платформа (инструкция: `../infra/gitlab/README.md`).
+Работа выполнена в репозитории GITByhanovPIN. `origin` — GitHub. Подключения к gitlab.com нет; локальный GitLab не подключён как remote в этом репозитории.
 
-**Статус:** pipeline №9 в локальном GitLab завершился успешно: lint, 6 тестов, сборка и публикация Docker-образа, демонстрационный staging job. Реальный внешний сервис не развёртывался; production job оставлен ручным.
+**Статус:** структура и CI на месте. Ветка `develop` и MR `feature/add-categories` [#7](https://github.com/soMajoz/GITByhanovPIN/pull/7) выполнены в `develop`. Релиз `v1.0.0` и тег не повторялись — см. отличия.
 
 ## Что сделано
-- Структура из методички: `src/` (FastAPI), `tests/`, `scripts/install-hooks.sh`, `Dockerfile`, `.gitlab-ci.yml`, `.gitignore`, `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENSE` (MIT).
-- Git Flow: ветки `main`, `develop`, `feature/add-categories` и `release/v1.0.0` описаны в материалах; в текущих remotes опубликована только `main`.
-- Локальные проверки: `pytest` 6 passed, `flake8 src/`, `black --check src/ tests/`.
+- Структура из методички: `src/` (FastAPI), `tests/`, `scripts/`, `docs/`, `Dockerfile`, `.gitignore`, `.env.example`, `.pre-commit-config.yaml`, `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENSE`. CI — `.github/workflows/lab10-ci.yml`.
+- Ветка `develop` (от коммита до появления файлов лабы): коммит `feat: initial project setup with FastAPI` без `docs/FEATURE_CATEGORIES.md` и `src/version.py`.
+- Ветка `feature/add-categories`: коммит `feat: add categories management` с `docs/FEATURE_CATEGORIES.md`. MR #7 слит в `develop`.
 
-## Отличия и что осталось
-- `docker-compose.yml` и `.pre-commit-config.yaml` присутствуют. Исправлены установка хуков и CI-конфигурация.
-- Даты в CHANGELOG поставлены сегодняшние (2026-11-27), а не из методички.
-- В README указаны ФИО и группа студента; в LICENSE указан автор.
-- Protected branches, MR и независимое ревью в GitLab не настроены.
+## Отличия
+- **Релиз `release/v1.0.0` и тег `v1.0.0`.** Уже созданы в лабе 9 с тем же именем, git не допускает повторного создания. Лаба 10 их не повторяет.
+- **`docker-compose.yml`** использует `.env.example` в `env_file`, а не `.env`.
+- **Даты в `CHANGELOG.md`** — 2026-11-27, методичка указывает 2026-12-15.
+- **Хуки** `1002_lab/.githooks` ссылаются на скрипты лабы 5 (`0502_lab/scripts/check-staged.py`), а не на свои.
+- **Бейджи** pipeline и coverage в README не добавлены.
 
 ## Ответы на контрольные вопросы для защиты
 
