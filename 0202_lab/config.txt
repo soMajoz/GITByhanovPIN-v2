@@ -1,1 +1,1 @@
-database: MySQL
+database: MySQL 8.0
