@@ -6,21 +6,30 @@
 
 ## Сведения о студенте и выполнении
 
-Регистрация на gitlab.com недоступна из используемого региона; локальный GitLab Self-Managed используется как серверная платформа (инструкция: `../infra/gitlab/README.md`).
+Работа выполнена в репозитории GITByhanovPIN на GitHub (`origin`). Подключения к gitlab.com нет; локальный GitLab не подключён как remote. Merge Request оформлены как Pull Request на GitHub: [#4](https://github.com/soMajoz/GITByhanovPIN/pull/4) (`feature/database`) и [#5](https://github.com/soMajoz/GITByhanovPIN/pull/5) (`release/v1.0`).
 
-**Статус:** операции с коммитами, ветками, конфликтами и rebase описаны в `history.txt`. Текущая серверная ветка `main` опубликована в GitHub и локальном GitLab; лабораторные feature-ветки как удалённые refs не публиковались.
+**Статус:** части 1 и 2 и задание раздела 5 выполнены. Все операции есть в истории репозитория, `history.txt` — реальный вывод `git log --oneline --graph --all`.
 
 ## Что сделано
-- Ветки `feature/payment`, `feature/notifications`, `feature/database`, `feature/third`, `release/v1.0`.
-- Слияние без конфликта (`--no-ff`). Слияние с конфликтом и ручное разрешение (`merge: resolve conflict...`).
-- Rebase `feature/database` на `main` с конфликтом и `rebase --continue`.
-- Задание раздела 5: коммиты first/second/third, `diff.txt`, откат через `git revert`, rebase `feature/third` на `main`, fast-forward слияние в `main`.
-- История упражнений сохранена в `history.txt`; bare remote `remotes/hello-git.git` больше не используется.
+- Часть 1: `features.txt`, ветка `feature/payment` (коммит payment), ветка `feature/notifications`, слияние `feature/payment` с `--no-ff`, слияние `feature/notifications` с конфликтом и разрешением (`merge: resolve conflict between payment and notifications`).
+- Часть 2: ветка `feature/database`, конфликтующий коммит в `main` (`fix(db): change default database to MySQL`), `git rebase main` с конфликтом в `config.txt` и `git rebase --continue`, MR #4 слит в `main`.
+- Git Flow-практика: ветка `release/v1.0` с `version.txt` (`chore(release): bump version to 1.0.0`), MR #5 слит в `main`.
+- Задание раздела 5:
+  1. `feat: add first feature` на `main`.
+  2. `feat: add second feature` на `main`.
+  3. Ветка `feature/third` с коммитом `feat: add third feature`.
+  4. `git diff HEAD~2 HEAD > diff.txt`.
+  5. Откат коммита второй фичи через `git revert` и коммит `feat: add fixed feature`.
+  6. Rebase `feature/third` на `main`, конфликт в `features.txt`, разрешён.
+  7. `--no-ff` слияние `feature/third` в `main`.
+  8. Ветка релиза — см. отличия.
 
 ## Отличия и решения
-- В конфликте `config.txt` оставлены все три строки (MySQL, SQLite, PostgreSQL). Выбор студента.
-- Ветку `release` из задания 8 создать нельзя: уже существует `release/v1.0`, и git не допускает `refs/heads/release` рядом с `release/...`. Используется `release/v1.0`.
-- Откат выполнен через `git revert`, а не `reset --hard`: история уже отправлена на remote.
+- **Конфликт в `config.txt`.** В `main` уже стояла строка `database: MySQL`, поэтому коммит методички `database: MySQL` оказался бы пустым и конфликта бы не было. На `main` записано `database: MySQL 8.0`. В разрешённом конфликте оставлены `database: MySQL 8.0` и `database: PostgreSQL`; SQLite из ветки удалён.
+- **Ветка `release` (задание 8).** Создать её нельзя: существует `release/v1.0`, и git не допускает `refs/heads/release` рядом с `refs/heads/release/...`. Используется `release/v1.0`.
+- **Откат (задание 5).** Выполнен через `git revert`, а не `reset --hard`: коммиты уже опубликованы в `origin`, переписывать историю не нужно.
+- **Слияние `feature/third` (задание 7).** Выполнено через `--no-ff`, потому что в `main` уже были новые коммиты (revert и исправление). Fast-forward был бы невозможен.
+- **Публикация.** Ветки `feature/payment`, `feature/notifications`, `feature/database`, `release/v1.0` отправлены в `origin` командой `git push origin --all`.
 
 ## Ответы на контрольные вопросы
 
