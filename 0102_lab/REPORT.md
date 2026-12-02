@@ -6,18 +6,19 @@
 
 ## Сведения о студенте и выполнении
 
-Регистрация на gitlab.com недоступна из используемого региона; локальный GitLab Self-Managed используется как серверная платформа (инструкция: `../infra/gitlab/README.md`).
+Работа выполнена в репозитории GITByhanovPIN. `origin` — GitHub. Регистрация на gitlab.com недоступна из используемого региона; отдельный remote к локальному GitLab Self-Managed в репозитории не добавлен.
 
-**Статус:** ветка `main` отправлена в GitHub (`origin`) и локальный GitLab (`gitlab`). Для обоих remotes использован HTTPS; SSH-ключ не настраивался.
+**Статус:** выполнено частично. Git установлен, репозиторий и `README.md` с `.gitignore` созданы, история ведётся. SSH-ключ и подключение к GitLab не выполнялись: методичка требует Debian и gitlab.com.
 
 ## Что сделано
-- `git init -b main`, файл `README.md`, коммит `feat: add README.md with project description`.
-- `.gitignore` по методичке, коммит `chore: add .gitignore`.
-- `origin` указывает на GitHub, `gitlab` — на локальный проект Self-Managed GitLab; `main` отправлена в оба репозитория.
+- `git init`, `README.md` по шаблону методички, `.gitignore` по шаблону. Оба файла добавлены одним коммитом `docs: lab 1: установка Git, первый репозиторий, remote`, отдельных коммитов `feat: add README.md` и `chore: add .gitignore` нет.
+- Remote `origin` — GitHub (`https://github.com/soMajoz/GITByhanovPIN.git`), `main` отслеживает `origin/main`.
+- История коммитов: `git log -- 0102_lab`.
 
 ## Отличия от методички
-- Git 2.45 на Windows вместо Debian. SSH-ключ не настраивался; для GitLab использован HTTPS.
-- Из-за регионального ограничения регистрации использован локальный GitLab Self-Managed.
+- Git на Windows вместо Debian. SSH-ключ не создавался, `ssh -T` не выполнялся.
+- gitlab.com недоступен. Отдельный remote к локальному GitLab не добавлен; в репозитории только `origin`.
+- Коммиты с названиями из методички не созданы — см. выше.
 - Автор коммитов: Быханов Михаил Сергеевич.
 
 ## Ответы на контрольные вопросы
